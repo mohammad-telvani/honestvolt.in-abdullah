@@ -1,0 +1,107 @@
+﻿.hv-ad-admin {
+  color: #14263c;
+}
+
+.hv-ad-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.hv-ad-admin button {
+  border: 0;
+  border-radius: 8px;
+  background: #087e8b;
+  color: white;
+  padding: 11px 17px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.hv-ad-admin button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.hv-ad-form {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hv-ad-form label {
+  font-weight: 600;
+}
+
+.hv-ad-form input:not([type="checkbox"]),
+.hv-ad-form select,
+.hv-ad-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #f8fafc;
+  color: #14263c;
+}
+
+.hv-ad-form textarea {
+  min-height: 100px;
+}
+
+.hv-ad-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(min(280px,100%),1fr));
+  gap: 20px;
+}
+
+.hv-ad-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 5px 20px #0000000d;
+}
+
+.hv-ad-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #f1f5f9;
+}
+
+.hv-ad-card-body {
+  padding: 20px;
+}
+
+.hv-ad-preview {
+  max-width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+}
+
+.hv-ad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hv-ad-admin .hv-ad-delete {
+  background: #dc2626;
+}
+
+.hv-ad-message {
+  background: #eff6ff;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,261 @@
+/* ==========================================================================
+   HONESTVOLT — Responsive Breakpoints v2.0
+   Tested: 1920px | 1440px | 1200px | 1024px | 768px | 425px | 375px
+   ========================================================================== */
+
+/* ==========================================================================
+   LARGE DESKTOP — 1400px+ (1440px, 1920px)
+   ========================================================================== */
+@media (min-width: 1400px) {
+  .container { max-width: 1360px; }
+
+  .hv-hero-title    { font-size: 3.5rem; }
+  .hv-hero-section  { padding: 6rem 0 5.5rem; min-height: 650px; }
+}
+
+/* ==========================================================================
+   DESKTOP — 1200px - 1399px
+   ========================================================================== */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .hv-hero-title { font-size: 2.9rem; }
+}
+
+/* ==========================================================================
+   SMALL LAPTOP / LARGE TABLET — 992px - 1199px
+   ========================================================================== */
+@media (max-width: 1199.98px) {
+  .hv-hero-title { font-size: 2.5rem; }
+
+  .hv-highlight-icon-box { width: 46px; height: 46px; }
+
+  .hv-highlight-title { font-size: 0.9rem; }
+  .hv-highlight-desc  { font-size: 0.775rem; }
+}
+
+/* ==========================================================================
+   TABLET LANDSCAPE / COLLAPSED DESKTOP — up to 991px
+   ========================================================================== */
+@media (max-width: 991.98px) {
+
+  /* Hide top utility bar on mobile/tablet */
+  .hv-topbar { display: none !important; }
+
+  /* Hero adjustments */
+  .hv-hero-section {
+    padding: 3.5rem 0 3rem;
+    min-height: auto;
+    text-align: center;
+  }
+
+  .hv-hero-title {
+    font-size: 2.2rem;
+    text-align: center;
+  }
+
+  .hv-hero-description {
+    text-align: center;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hv-hero-buttons {
+    justify-content: center;
+  }
+
+  .hv-hero-image-wrap {
+    margin-top: 2rem;
+  }
+
+  /* Sidebar on tablet becomes full width */
+  .hv-sidebar-box {
+    position: static;
+    margin-bottom: 2rem;
+  }
+
+  /* Section padding reduction */
+  .hv-section { padding: 3.5rem 0; }
+
+  /* Nav active underline hidden in mobile */
+  .hv-nav-link.active::after { display: none; }
+
+  /* Mobile nav active state: highlight instead */
+  .hv-nav-link.active {
+    background-color: rgba(8,126,187,.10);
+    border-radius: 7px;
+    padding-left: 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   TABLET PORTRAIT — up to 767px
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  html { font-size: 15px; }
+
+  /* Hero */
+  .hv-hero-section { padding: 3rem 0 2.5rem; }
+
+  .hv-hero-title {
+    font-size: 1.9rem;
+    line-height: 1.18;
+  }
+
+  .hv-hero-description { font-size: 1rem; }
+
+  .hv-hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .hv-hero-buttons .hv-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Logo larger & clean on mobile */
+  .hv-logo-img { height: 50px; max-width: 210px; }
+
+  /* Section */
+  .hv-section     { padding: 3rem 0; }
+  .hv-section-sm  { padding: 2rem 0; }
+
+  /* Highlights: stack vertically */
+  .hv-highlights-bar { padding: 1.25rem 0; }
+
+  .hv-highlight-item { padding: 0.5rem 0.75rem; }
+
+  /* Cards: footer buttons stack */
+  .hv-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .hv-card-footer .hv-btn { width: 100%; justify-content: center; }
+
+  /* Product detail layout */
+  .hv-product-detail-img-box { margin-bottom: 1.5rem; }
+
+  /* Footer */
+  .hv-footer { padding: 3rem 0 1.5rem; }
+
+  .hv-footer-bottom {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  /* Floating WhatsApp */
+  .hv-floating-whatsapp {
+    bottom: 1.1rem;
+    right: 1.1rem;
+    padding: 0.65rem 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  .hv-floating-whatsapp .btn-text { display: none; }
+
+  /* CTA buttons stack */
+  .hv-cta-section .col-12.col-lg-4 { text-align: center; }
+
+  /* Products page header */
+  .hv-products-page-header { padding: 2.5rem 0 2rem; }
+
+  /* About/certifications hero */
+  .hv-about-hero { padding: 3rem 0 2.5rem; }
+}
+
+/* ==========================================================================
+   SMALL MOBILE — up to 575px
+   ========================================================================== */
+@media (max-width: 575.98px) {
+  html { font-size: 15px; }
+
+  .hv-hero-title { font-size: 1.75rem; }
+
+  .hv-highlight-icon-box { width: 42px; height: 42px; }
+
+  .hv-card-body { padding: 1rem; }
+  .hv-card-title { font-size: 0.95rem; }
+  .hv-card-text  { font-size: 0.82rem; }
+
+  .hv-btn-lg { padding: 0.75rem 1.5rem; font-size: 0.925rem; }
+
+  .hv-section-heading .h1 { font-size: 1.5rem; }
+
+  /* Sidebar box on small mobile */
+  .hv-sidebar-box { padding: 1rem; }
+
+  /* Footer columns alignment */
+  .hv-footer .col-6 { flex: 0 0 100%; max-width: 100%; }
+}
+
+/* ==========================================================================
+   VERY SMALL MOBILE — up to 425px
+   ========================================================================== */
+@media (max-width: 425px) {
+  html { font-size: 14px; }
+
+  .hv-hero-title { font-size: 1.6rem; line-height: 1.2; }
+
+  .hv-hero-description { font-size: 0.95rem; }
+
+  .hv-highlight-title { font-size: 0.875rem; }
+  .hv-highlight-desc  { font-size: 0.75rem; }
+
+  .hv-logo-img { height: 44px; max-width: 190px; }
+
+  .hv-brand-marquee-item { min-width: 175px; padding: 0.75rem 1rem; }
+
+  .hv-floating-whatsapp {
+    bottom: 0.85rem;
+    right: 0.85rem;
+    padding: 0.6rem 0.9rem;
+  }
+
+  /* Only show icon on tiny screens */
+  .hv-floating-whatsapp span { display: none; }
+
+  .hv-cert-icon { width: 60px; height: 60px; }
+}
+
+/* ==========================================================================
+   EXTRA SMALL — 375px and below
+   ========================================================================== */
+@media (max-width: 375px) {
+  html { font-size: 14px; }
+
+  .hv-hero-title { font-size: 1.5rem; }
+
+  .container { padding-left: 1rem; padding-right: 1rem; }
+
+  .hv-btn { font-size: 0.85rem; padding: 0.65rem 1.1rem; }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+@media print {
+  .hv-floating-whatsapp,
+  .hv-topbar,
+  .hv-navbar-container { display: none !important; }
+
+  body { font-size: 12pt; }
+
+  a::after { content: " (" attr(href) ")"; font-size: 0.75em; }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY — Reduced Motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hv-pulse-ring { display: none !important; }
+}

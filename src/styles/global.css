@@ -1,0 +1,1268 @@
+/* ==========================================================================
+   HONESTVOLT — Premium Industrial Automation & Machinery Website
+   Complete Design System v2.0 — Bulletproof CSS
+   Brand Colors: Navy #102D50 | Blue #087EBB | Cyan #079BCB | Orange #F59E0B
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties (Design Tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  --hv-navy:          #102D50;
+  --hv-primary-blue:  #087EBB;
+  --hv-cyan:          #079BCB;
+  --hv-orange:        #F59E0B;
+  --hv-charcoal:      #202B3A;
+  --hv-bg-light:      #F4F7FA;
+  --hv-white:         #FFFFFF;
+  --hv-muted-grey:    #697586;
+  --hv-border:        #E2E8F0;
+  --hv-border-dark:   #334155;
+  --hv-text-dark:     #1E293B;
+  --hv-text-muted:    #64748B;
+  --hv-whatsapp:      #25D366;
+  --hv-whatsapp-dark: #1EBE5D;
+  --hv-shadow-sm:  0 1px 3px rgba(16,45,80,.10), 0 1px 2px rgba(16,45,80,.06);
+  --hv-shadow-md:  0 4px 16px rgba(16,45,80,.10), 0 2px 6px rgba(16,45,80,.06);
+  --hv-shadow-lg:  0 12px 32px rgba(16,45,80,.14), 0 4px 10px rgba(16,45,80,.08);
+  --hv-shadow-xl:  0 24px 48px rgba(16,45,80,.18), 0 8px 16px rgba(16,45,80,.10);
+  --hv-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --hv-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --hv-dur: 0.25s;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--hv-font);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--hv-text-dark);
+  background-color: var(--hv-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--hv-font);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--hv-navy);
+  margin-top: 0;
+}
+
+p { margin-top: 0; margin-bottom: 1rem; }
+
+a {
+  color: var(--hv-primary-blue);
+  text-decoration: none;
+  transition: color var(--hv-dur) var(--hv-ease);
+}
+
+a:hover { color: var(--hv-cyan); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+button { font-family: var(--hv-font); }
+
+/* --------------------------------------------------------------------------
+   3. Brand Color Utility Classes
+   -------------------------------------------------------------------------- */
+.text-navy          { color: var(--hv-navy) !important; }
+.text-primary-blue  { color: var(--hv-primary-blue) !important; }
+.text-cyan          { color: var(--hv-cyan) !important; }
+.text-orange        { color: var(--hv-orange) !important; }
+.text-charcoal      { color: var(--hv-charcoal) !important; }
+.text-muted-custom  { color: var(--hv-muted-grey) !important; }
+
+.bg-navy            { background-color: var(--hv-navy) !important; color: #fff; }
+.bg-charcoal        { background-color: var(--hv-charcoal) !important; color: #fff; }
+.bg-light-surface   { background-color: var(--hv-bg-light) !important; }
+.bg-blue            { background-color: var(--hv-primary-blue) !important; color: #fff; }
+
+/* --------------------------------------------------------------------------
+   4. Badge Components
+   -------------------------------------------------------------------------- */
+.hv-badge-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.8rem;
+  background-color: rgba(245,158,11,.12);
+  color: #92400E;
+  border: 1px solid rgba(245,158,11,.35);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+}
+
+.hv-badge-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.8rem;
+  background-color: rgba(8,126,187,.10);
+  color: var(--hv-primary-blue);
+  border: 1px solid rgba(8,126,187,.25);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Button System
+   -------------------------------------------------------------------------- */
+.hv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all var(--hv-dur) var(--hv-ease);
+  border: 2px solid transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hv-btn:focus-visible {
+  outline: 2px solid var(--hv-cyan);
+  outline-offset: 3px;
+}
+
+/* Primary Blue */
+.hv-btn-primary {
+  background-color: var(--hv-primary-blue);
+  color: #fff !important;
+  border-color: var(--hv-primary-blue);
+}
+.hv-btn-primary:hover {
+  background-color: #0770A8;
+  border-color: #0770A8;
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(8,126,187,.35);
+}
+
+/* Navy */
+.hv-btn-navy {
+  background-color: var(--hv-navy);
+  color: #fff !important;
+  border-color: var(--hv-navy);
+}
+.hv-btn-navy:hover {
+  background-color: #0B213D;
+  border-color: #0B213D;
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16,45,80,.30);
+}
+
+/* WhatsApp Green */
+.hv-btn-whatsapp {
+  background-color: var(--hv-whatsapp);
+  color: #fff !important;
+  border-color: var(--hv-whatsapp);
+}
+.hv-btn-whatsapp:hover {
+  background-color: var(--hv-whatsapp-dark);
+  border-color: var(--hv-whatsapp-dark);
+  color: #fff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37,211,102,.40);
+}
+
+/* Outline Navy */
+.hv-btn-outline-navy {
+  background-color: transparent;
+  color: var(--hv-navy) !important;
+  border-color: var(--hv-navy);
+}
+.hv-btn-outline-navy:hover {
+  background-color: var(--hv-navy);
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+/* Outline Blue */
+.hv-btn-outline-blue {
+  background-color: transparent;
+  color: var(--hv-primary-blue) !important;
+  border-color: var(--hv-primary-blue);
+}
+.hv-btn-outline-blue:hover {
+  background-color: var(--hv-primary-blue);
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+/* Sizes */
+.hv-btn-sm  { padding: 0.5rem 1rem;  font-size: 0.825rem; border-radius: 6px; }
+.hv-btn-lg  { padding: 0.9rem 2rem;  font-size: 1rem; border-radius: 8px; }
+
+/* --------------------------------------------------------------------------
+   6. Navigation Bar
+   -------------------------------------------------------------------------- */
+.hv-navbar-container {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: #fff;
+  box-shadow: 0 1px 0 var(--hv-border), 0 2px 12px rgba(16,45,80,.06);
+}
+
+/* Top Utility Bar */
+.hv-topbar {
+  background-color: var(--hv-navy);
+  color: #94A3B8;
+  font-size: 0.8rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.hv-topbar a {
+  color: #CBD5E1;
+  text-decoration: none;
+  transition: color var(--hv-dur);
+}
+
+.hv-topbar a:hover { color: var(--hv-cyan); }
+
+/* Main Navbar Row */
+.hv-navbar {
+  padding: 0.65rem 0;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+.hv-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.hv-logo-img {
+  height: 64px;
+  width: auto;
+  max-width: 280px;
+  object-fit: contain;
+  display: block;
+  transition: opacity var(--hv-dur);
+}
+
+.hv-logo-img:hover { opacity: 0.85; }
+
+/* Nav Links */
+.hv-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--hv-charcoal) !important;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  position: relative;
+  transition: color var(--hv-dur), background-color var(--hv-dur);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hv-nav-link:hover {
+  color: var(--hv-primary-blue) !important;
+  background-color: rgba(8,126,187,.06);
+}
+
+.hv-nav-link.active {
+  color: var(--hv-primary-blue) !important;
+  background-color: rgba(8,126,187,.08);
+}
+
+/* Active underline indicator on desktop */
+.hv-nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0.75rem;
+  right: 0.75rem;
+  height: 2px;
+  background-color: var(--hv-primary-blue);
+  border-radius: 2px;
+}
+
+/* Products Dropdown */
+.hv-nav-dropdown {
+  position: relative;
+}
+
+.hv-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 1050;
+  min-width: 300px;
+  background: #fff;
+  border: 1px solid var(--hv-border);
+  border-radius: 10px;
+  box-shadow: var(--hv-shadow-lg);
+  padding: 0.65rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity var(--hv-dur) var(--hv-ease),
+              visibility var(--hv-dur) var(--hv-ease),
+              transform var(--hv-dur) var(--hv-ease);
+  pointer-events: none;
+}
+
+.hv-nav-dropdown:hover .hv-dropdown-menu,
+.hv-dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hv-dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 7px;
+  color: var(--hv-text-dark) !important;
+  text-decoration: none;
+  transition: background-color var(--hv-dur), color var(--hv-dur);
+}
+
+.hv-dropdown-item:hover {
+  background-color: var(--hv-bg-light);
+  color: var(--hv-primary-blue) !important;
+}
+
+/* Mobile Menu Drawer */
+.hv-nav-menu-collapse {
+  display: none;
+  background: #fff;
+  border-top: 2px solid var(--hv-primary-blue);
+  padding: 1rem 1.25rem 1.5rem;
+  box-shadow: 0 8px 20px rgba(16,45,80,.12);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.hv-nav-menu-collapse.show { display: block; }
+
+/* --------------------------------------------------------------------------
+   7. Hero Section
+   -------------------------------------------------------------------------- */
+.hv-hero-section {
+  position: relative;
+  background: linear-gradient(130deg, #081E38 0%, #102D50 55%, #163B66 100%);
+  color: #fff;
+  padding: 5rem 0 4.5rem;
+  overflow: hidden;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+}
+
+/* Dot-grid texture */
+.hv-hero-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Blue glow blobs */
+.hv-hero-section::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(8,126,187,.20) 0%, transparent 70%);
+  top: -120px;
+  right: -80px;
+  pointer-events: none;
+}
+
+.hv-hero-section::after {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(7,155,203,.12) 0%, transparent 70%);
+  bottom: -60px;
+  left: 5%;
+  pointer-events: none;
+}
+
+.hv-hero-title {
+  color: #fff !important;
+  font-size: 2.9rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
+}
+
+/* Gradient text highlight */
+.hv-hero-title .text-gradient,
+.text-gradient {
+  background: linear-gradient(90deg, #38BDF8 0%, var(--hv-cyan) 50%, var(--hv-orange) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hv-hero-description {
+  font-size: 1.1rem;
+  color: #CBD5E1;
+  line-height: 1.65;
+  max-width: 560px;
+  margin-bottom: 2rem;
+}
+
+.hv-hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hv-hero-image-wrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -12px rgba(0,0,0,.55),
+              0 0 0 1px rgba(255,255,255,.08);
+  background-color: #0B1829;
+}
+
+/* --------------------------------------------------------------------------
+   8. Company Highlights Bar
+   -------------------------------------------------------------------------- */
+.hv-highlights-bar {
+  background-color: #fff;
+  border-top: 3px solid var(--hv-primary-blue);
+  border-bottom: 1px solid var(--hv-border);
+  padding: 1.75rem 0;
+  box-shadow: var(--hv-shadow-sm);
+}
+
+.hv-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  transition: background-color var(--hv-dur);
+}
+
+.hv-highlight-item:hover { background-color: var(--hv-bg-light); }
+
+.hv-highlight-icon-box {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: rgba(8,126,187,.10);
+  color: var(--hv-primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--hv-dur), color var(--hv-dur), transform var(--hv-dur);
+}
+
+.hv-highlight-item:hover .hv-highlight-icon-box {
+  background-color: var(--hv-primary-blue);
+  color: #fff;
+  transform: scale(1.05) rotate(-3deg);
+}
+
+.hv-highlight-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--hv-navy);
+  margin: 0 0 0.2rem;
+  line-height: 1.3;
+}
+
+.hv-highlight-desc {
+  font-size: 0.8rem;
+  color: var(--hv-muted-grey);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   9. Section Headings
+   -------------------------------------------------------------------------- */
+.section-heading {
+  margin-bottom: 3rem;
+}
+
+.section-heading .h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   10. Card System (Product Cards, Category Cards, Industry Cards)
+   -------------------------------------------------------------------------- */
+.hv-card {
+  background: #fff;
+  border: 1px solid var(--hv-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform var(--hv-dur) var(--hv-ease),
+              box-shadow var(--hv-dur) var(--hv-ease),
+              border-color var(--hv-dur);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.hv-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--hv-shadow-lg);
+  border-color: rgba(8,126,187,.35);
+}
+
+/* Image Container (maintains 16:10 aspect ratio) */
+.hv-card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--hv-bg-light);
+  border-bottom: 1px solid var(--hv-border);
+  padding-top: 62.5%; /* 16:10 aspect ratio */
+}
+
+.hv-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s var(--hv-ease);
+}
+
+.hv-card:hover .hv-card-img { transform: scale(1.06); }
+
+.hv-card-badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 2;
+}
+
+/* Card Body */
+.hv-card-body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.hv-card-category {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--hv-primary-blue);
+  margin-bottom: 0.4rem;
+}
+
+.hv-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--hv-navy);
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.hv-card-text {
+  font-size: 0.85rem;
+  color: var(--hv-text-muted);
+  margin-bottom: 1rem;
+  flex-grow: 1;
+  line-height: 1.55;
+}
+
+.hv-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   11. Feature Cards (Why Choose HONESTVOLT)
+   -------------------------------------------------------------------------- */
+.hv-feature-card {
+  background: #fff;
+  border: 1px solid var(--hv-border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  height: 100%;
+  transition: transform var(--hv-dur) var(--hv-ease),
+              box-shadow var(--hv-dur) var(--hv-ease),
+              border-color var(--hv-dur);
+}
+
+.hv-feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hv-shadow-md);
+  border-color: var(--hv-primary-blue);
+}
+
+.hv-feature-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: rgba(8,126,187,.10);
+  color: var(--hv-primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  transition: background-color var(--hv-dur), color var(--hv-dur);
+}
+
+.hv-feature-card:hover .hv-feature-icon {
+  background-color: var(--hv-primary-blue);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   12. Industry Cards
+   -------------------------------------------------------------------------- */
+.hv-industry-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 220px;
+  background-color: var(--hv-charcoal);
+  transition: transform var(--hv-dur) var(--hv-ease),
+              box-shadow var(--hv-dur) var(--hv-ease);
+}
+
+.hv-industry-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hv-shadow-xl);
+}
+
+.hv-industry-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  transition: opacity var(--hv-dur), transform 0.5s var(--hv-ease);
+}
+
+.hv-industry-card:hover img {
+  opacity: 0.45;
+  transform: scale(1.05);
+}
+
+.hv-industry-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,30,55,.85) 0%, rgba(10,30,55,.25) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   13. Product Filter Sidebar
+   -------------------------------------------------------------------------- */
+.hv-sidebar-box {
+  background: #fff;
+  border: 1px solid var(--hv-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--hv-shadow-sm);
+  position: sticky;
+  top: 90px;
+}
+
+.hv-filter-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  color: var(--hv-charcoal);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color var(--hv-dur), color var(--hv-dur);
+  margin-bottom: 0.3rem;
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.hv-filter-item:hover {
+  background-color: var(--hv-bg-light);
+  color: var(--hv-primary-blue);
+  border-color: rgba(8,126,187,.15);
+}
+
+.hv-filter-item.active {
+  background-color: var(--hv-primary-blue);
+  color: #fff;
+  border-color: var(--hv-primary-blue);
+}
+
+.hv-filter-badge {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--hv-bg-light);
+  color: var(--hv-muted-grey);
+  font-weight: 600;
+}
+
+.hv-filter-item.active .hv-filter-badge {
+  background-color: rgba(255,255,255,.25);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   14. Search Input
+   -------------------------------------------------------------------------- */
+.hv-search-container { position: relative; width: 100%; }
+
+.hv-search-input {
+  width: 100%;
+  padding: 0.85rem 3rem 0.85rem 2.85rem;
+  border: 1.5px solid var(--hv-border);
+  border-radius: 9px;
+  font-size: 0.95rem;
+  color: var(--hv-text-dark);
+  background-color: #fff;
+  font-family: var(--hv-font);
+  transition: border-color var(--hv-dur), box-shadow var(--hv-dur);
+}
+
+.hv-search-input:focus {
+  outline: none;
+  border-color: var(--hv-primary-blue);
+  box-shadow: 0 0 0 3px rgba(8,126,187,.15);
+}
+
+.hv-search-input::placeholder { color: var(--hv-muted-grey); }
+
+.hv-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  color: var(--hv-muted-grey);
+  pointer-events: none;
+  line-height: 0;
+}
+
+.hv-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--hv-muted-grey);
+  cursor: pointer;
+  padding: 0.25rem;
+  line-height: 0;
+  border-radius: 4px;
+}
+
+.hv-search-clear:hover { color: var(--hv-navy); background: var(--hv-bg-light); }
+
+/* --------------------------------------------------------------------------
+   15. Floating WhatsApp Button
+   -------------------------------------------------------------------------- */
+.hv-floating-whatsapp {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--hv-whatsapp);
+  color: #fff !important;
+  padding: 0.8rem 1.4rem;
+  border-radius: 50px;
+  box-shadow: 0 8px 28px rgba(37,211,102,.45);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color var(--hv-dur), transform var(--hv-dur), box-shadow var(--hv-dur);
+  cursor: pointer;
+  border: none;
+}
+
+.hv-floating-whatsapp:hover {
+  background-color: var(--hv-whatsapp-dark);
+  color: #fff !important;
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 14px 36px rgba(37,211,102,.55);
+}
+
+.hv-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50px;
+  border: 2px solid var(--hv-whatsapp);
+  animation: hv-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes hv-pulse {
+  0%   { transform: scale(1);    opacity: 0.75; }
+  100% { transform: scale(1.4,1.55); opacity: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   16. CTA Section
+   -------------------------------------------------------------------------- */
+.hv-cta-section {
+  background: linear-gradient(130deg, #0A1E36 0%, var(--hv-navy) 100%);
+  color: #fff;
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hv-cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   17. Contact Form Controls
+   -------------------------------------------------------------------------- */
+.hv-form-control {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--hv-border);
+  border-radius: 7px;
+  font-size: 0.95rem;
+  font-family: var(--hv-font);
+  color: var(--hv-text-dark);
+  background-color: #fff;
+  transition: border-color var(--hv-dur), box-shadow var(--hv-dur);
+  appearance: none;
+}
+
+.hv-form-control:focus {
+  outline: none;
+  border-color: var(--hv-primary-blue);
+  box-shadow: 0 0 0 3px rgba(8,126,187,.15);
+}
+
+textarea.hv-form-control { resize: vertical; min-height: 120px; }
+
+.hv-form-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--hv-navy);
+  margin-bottom: 0.4rem;
+}
+
+.hv-form-label .required { color: #EF4444; margin-left: 0.2rem; }
+
+/* --------------------------------------------------------------------------
+   18. Footer
+   -------------------------------------------------------------------------- */
+.hv-footer {
+  background-color: var(--hv-charcoal);
+  color: #94A3B8;
+  padding: 4.5rem 0 2rem;
+  font-size: 0.9rem;
+  border-top: 4px solid var(--hv-primary-blue);
+}
+
+.hv-footer-heading {
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.6rem;
+  position: relative;
+}
+
+.hv-footer-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  height: 2px;
+  background-color: var(--hv-orange);
+  border-radius: 2px;
+}
+
+.hv-footer-link {
+  color: #94A3B8;
+  display: block;
+  margin-bottom: 0.65rem;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color var(--hv-dur), transform var(--hv-dur);
+}
+
+.hv-footer-link:hover {
+  color: var(--hv-cyan);
+  transform: translateX(5px);
+}
+
+.hv-footer-bottom {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 0.82rem;
+}
+
+/* --------------------------------------------------------------------------
+   19. Breadcrumb
+   -------------------------------------------------------------------------- */
+.hv-breadcrumb-bar {
+  background-color: var(--hv-bg-light);
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--hv-border);
+  font-size: 0.875rem;
+}
+
+.hv-breadcrumb-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hv-breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--hv-muted-grey);
+}
+
+.hv-breadcrumb-item a { color: var(--hv-navy); font-weight: 500; }
+.hv-breadcrumb-item a:hover { color: var(--hv-primary-blue); }
+.hv-breadcrumb-item.active { color: var(--hv-muted-grey); font-weight: 600; }
+
+/* --------------------------------------------------------------------------
+   20. Products Page Layout
+   -------------------------------------------------------------------------- */
+.hv-products-page-header {
+  background: linear-gradient(130deg, var(--hv-navy) 0%, #163B66 100%);
+  color: #fff;
+  padding: 3.5rem 0 3rem;
+}
+
+.hv-no-results {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--hv-muted-grey);
+}
+
+/* --------------------------------------------------------------------------
+   21. Product Detail Page
+   -------------------------------------------------------------------------- */
+.hv-product-detail-img-box {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--hv-border);
+  background: var(--hv-bg-light);
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hv-product-detail-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 1rem;
+}
+
+.hv-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.hv-spec-table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--hv-border);
+  font-size: 0.9rem;
+}
+
+.hv-spec-table td:first-child {
+  font-weight: 600;
+  color: var(--hv-navy);
+  width: 40%;
+  background-color: var(--hv-bg-light);
+}
+
+.hv-spec-table tr:last-child td { border-bottom: none; }
+
+/* --------------------------------------------------------------------------
+   22. Certifications Page
+   -------------------------------------------------------------------------- */
+.hv-cert-card {
+  background: #fff;
+  border: 1px solid var(--hv-border);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  height: 100%;
+  transition: transform var(--hv-dur) var(--hv-ease),
+              box-shadow var(--hv-dur) var(--hv-ease);
+}
+
+.hv-cert-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hv-shadow-md);
+  border-color: var(--hv-primary-blue);
+}
+
+.hv-cert-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(8,126,187,.10);
+  color: var(--hv-primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   23. Contact Page
+   -------------------------------------------------------------------------- */
+.hv-contact-info-card {
+  background: var(--hv-bg-light);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  transition: background-color var(--hv-dur), box-shadow var(--hv-dur);
+}
+
+.hv-contact-info-card:hover {
+  background: #fff;
+  box-shadow: var(--hv-shadow-md);
+}
+
+.hv-contact-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background-color: var(--hv-primary-blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   24. About Page Specific Styles
+   -------------------------------------------------------------------------- */
+.hv-about-hero {
+  background: linear-gradient(130deg, var(--hv-navy) 0%, #0E2443 100%);
+  color: #fff;
+  padding: 4rem 0 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hv-about-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.hv-value-card {
+  background: #fff;
+  border: 1px solid var(--hv-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 100%;
+  transition: transform var(--hv-dur), box-shadow var(--hv-dur);
+}
+
+.hv-value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--hv-shadow-md);
+  border-color: var(--hv-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   25. Section Dividers & General Layout Helpers
+   -------------------------------------------------------------------------- */
+.hv-section {
+  padding: 5rem 0;
+}
+
+.hv-section-sm {
+  padding: 3rem 0;
+}
+
+.hv-divider {
+  height: 1px;
+  background: var(--hv-border);
+  margin: 3rem 0;
+}
+
+/* Gradient separator accent */
+.hv-section-top-accent {
+  height: 4px;
+  background: linear-gradient(90deg, var(--hv-primary-blue) 0%, var(--hv-cyan) 50%, var(--hv-orange) 100%);
+  border: none;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   26. Page Loading / Transition Animations
+   -------------------------------------------------------------------------- */
+@keyframes hv-fadein {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hv-animate-fadein {
+  animation: hv-fadein 0.5s var(--hv-ease) both;
+}
+
+/* Stagger utility */
+.hv-animate-fadein:nth-child(1) { animation-delay: 0.05s; }
+.hv-animate-fadein:nth-child(2) { animation-delay: 0.10s; }
+.hv-animate-fadein:nth-child(3) { animation-delay: 0.15s; }
+.hv-animate-fadein:nth-child(4) { animation-delay: 0.20s; }
+
+/* --------------------------------------------------------------------------
+   27. Brand Logos Marquee Section
+   -------------------------------------------------------------------------- */
+.hv-brand-marquee-section {
+  background-color: var(--hv-white);
+  padding: 2.25rem 0 2.5rem;
+  border-bottom: 1px solid var(--hv-border);
+  overflow: hidden;
+}
+
+.hv-marquee-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.5rem 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.hv-marquee-track {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  width: max-content;
+  animation: hv-marquee-scroll 34s linear infinite;
+}
+
+.hv-marquee-wrapper:hover .hv-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes hv-marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.hv-brand-marquee-item {
+  flex: 0 0 auto;
+  min-width: 210px;
+  background-color: var(--hv-bg-light);
+  border: 1px solid var(--hv-border);
+  border-radius: 10px;
+  padding: 0.9rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  transition: transform var(--hv-dur) var(--hv-ease),
+              border-color var(--hv-dur),
+              box-shadow var(--hv-dur),
+              background-color var(--hv-dur);
+}
+
+.hv-brand-marquee-item:hover {
+  background-color: var(--hv-white);
+  border-color: var(--hv-primary-blue);
+  box-shadow: var(--hv-shadow-md);
+  transform: translateY(-3px);
+}
+
+.hv-brand-logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+}
+
+.hv-brand-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--hv-muted-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}

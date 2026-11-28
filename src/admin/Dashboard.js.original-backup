@@ -1,0 +1,161 @@
+import React, { useState, useEffect } from "react";
+import { supabase } from "../supabaseClient";
+import Login from "./Login";
+import "./Admin.css";
+
+const ADMIN_UID = "ad18aaa1-7b61-4628-a760-c1624a93d623";
+
+export default function Dashboard() {
+  const [session, setSession] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState([]);
+  const [page, setPage] = useState("Dashboard");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (error) setError(error.message);
+      setSession(data?.session || null);
+      setLoading(false);
+    });
+
+    const { data: { subscription } } =
+      supabase.auth.onAuthStateChange((event, session) => {
+        setSession(session);
+      });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (session?.user?.id !== ADMIN_UID) {
+      setProducts([]);
+      return;
+    }
+
+    async function loadProducts() {
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        setError(error.message);
+      } else {
+        setProducts(data || []);
+        setError("");
+      }
+    }
+
+    loadProducts();
+  }, [session]);
+
+  const logout = async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) setError(error.message);
+  };
+
+  if (loading) return <p>Loading admin portal...</p>;
+
+  if (!session) {
+    return <Login onLogin={setSession} />;
+  }
+
+  if (session.user.id !== ADMIN_UID) {
+    return (
+      <div className="admin-login-page">
+        <div className="admin-login-card">
+          <h1>Access denied</h1>
+          <button onClick={logout}>Sign out</button>
+          {error && <p>{error}</p>}
+        </div>
+      </div>
+    );
+  }
+
+  const categories = new Set(
+    products.map(p => p.category).filter(Boolean)
+  );
+
+  return (
+    <div className="admin-layout">
+
+      <aside className="admin-sidebar">
+        <h2>ADMIN PORTAL</h2>
+        <p>Catalogue Management</p>
+
+        {["Dashboard", "Products", "Add Product",
+          "Categories"].map(item => (
+          <button
+            key={item}
+            className={page === item ? "active" : ""}
+            onClick={() => setPage(item)}
+          >
+            {item}
+          </button>
+        ))}
+
+        <button className="admin-logout" onClick={logout}>
+          Logout
+        </button>
+      </aside>
+
+      <main className="admin-main">
+
+        <header className="admin-topbar">
+          <h2>{page}</h2>
+          <span>{session.user.email}</span>
+        </header>
+
+        {error && <div className="admin-error">{error}</div>}
+
+        {page === "Dashboard" && (
+          <>
+            <div className="admin-stats">
+
+              <div className="admin-stat-card">
+                <p>Total Products</p>
+                <h1>{products.length}</h1>
+              </div>
+
+              <div className="admin-stat-card">
+                <p>Published Products</p>
+                <h1>
+                  {products.filter(p => p.is_active).length}
+                </h1>
+              </div>
+
+              <div className="admin-stat-card">
+                <p>Categories</p>
+                <h1>{categories.size}</h1>
+              </div>
+
+              <div className="admin-stat-card">
+                <p>Out of Stock</p>
+                <h1>
+                  {products.filter(p => !p.in_stock).length}
+                </h1>
+              </div>
+
+            </div>
+
+            <div className="admin-content-card">
+              <h2>Welcome to Catalogue Management</h2>
+              <p>
+                Manage your website products from this portal.
+              </p>
+            </div>
+          </>
+        )}
+
+        {page !== "Dashboard" && (
+          <div className="admin-content-card">
+            <h2>{page}</h2>
+            <p>This module will be connected in the next step.</p>
+          </div>
+        )}
+
+      </main>
+    </div>
+  );
+}
