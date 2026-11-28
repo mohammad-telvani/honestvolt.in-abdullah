@@ -1,3 +1,4 @@
+﻿import useProductSEO from "../hooks/useProductSEO.js";
 // src/pages/ProductDetails.js
 // Dedicated Product Details Page using pure JavaScript (React.createElement)
 
@@ -17,15 +18,9 @@ export function ProductDetails() {
   const { slug } = useParams();
 
   const product = products.find((p) => p.slug === slug || p.id === slug);
+  useProductSEO(product, loading, error);
 
-  useEffect(() => {
-    if (product) {
-      document.title = `${product.name} | ${companyData.name} Industrial Catalog`;
-    } else {
-      document.title = `Product Not Found | ${companyData.name}`;
-    }
-    window.scrollTo(0, 0);
-  }, [product]);
+  useEffect(() => { window.scrollTo(0, 0); }, [product]);
 
   if (loading) {
     return React.createElement("div",
@@ -369,3 +364,4 @@ export function ProductDetails() {
 }
 
 export default ProductDetails;
+
