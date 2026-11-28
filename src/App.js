@@ -1,3 +1,4 @@
+﻿import SEO from "./components/SEO.js";
 import PublicAdvertisements from "./components/PublicAdvertisements.js";
 import AdminDashboard from "./admin/Dashboard.js";
 // src/App.js
@@ -32,6 +33,7 @@ function PublicWebsite() {
   return React.createElement(
     React.Fragment,
     null,
+    React.createElement(SEO, null),
     React.createElement(ScrollToTop, null),
     React.createElement(
       "div",
@@ -87,4 +89,5 @@ export function App() {
 }
 
 export default App;
+
 
