@@ -1,3 +1,4 @@
+import EmailMarketing from "./EmailMarketing.js";
 import Advertisements from "./Advertisements.js";
 import React, { useState, useEffect } from "react";
 import { supabase } from "../supabaseClient";
@@ -101,7 +102,7 @@ export default function Dashboard() {
         <p>Catalogue Management</p>
 
         {["Dashboard", "Products", "Add Product",
-          "Categories", "Advertisements"].map(item => (
+          "Categories", "Advertisements", "Email Marketing"].map(item => (
           <button
             key={item}
             className={page === item ? "active" : ""}
@@ -199,6 +200,7 @@ export default function Dashboard() {
   />
 )}
 {page === "Advertisements" && <Advertisements />}
+{page === "Email Marketing" && <EmailMarketing />}
 </main>
     </div>
   );

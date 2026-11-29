@@ -1,0 +1,88 @@
+﻿.hv-email-panel {
+  padding: 24px;
+  color: #10263e;
+}
+
+.hv-email-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.hv-email-stats > div {
+  background: linear-gradient(135deg,#10263e,#087e8b);
+  color: white;
+  padding: 22px;
+  border-radius: 14px;
+}
+
+.hv-email-stats strong {
+  display: block;
+  font-size: 32px;
+  margin-top: 8px;
+}
+
+.hv-email-card {
+  background: white;
+  padding: 24px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px #00000008;
+}
+
+.hv-email-card input:not([type="checkbox"]),
+.hv-email-card textarea,
+.hv-email-card select {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.hv-email-card button {
+  background: #087e8b;
+  color: white;
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.hv-email-card button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.hv-email-preview {
+  white-space: pre-wrap;
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.hv-email-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hv-email-status {
+  padding: 14px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+.hv-email-card label {
+  font-weight: 600;
+}
