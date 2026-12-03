@@ -1,3 +1,4 @@
+import PaymentNotice from "./PaymentNotice.js";
 import EmailMarketing from "./EmailMarketing.js";
 import Advertisements from "./Advertisements.js";
 import React, { useState, useEffect } from "react";
@@ -201,7 +202,8 @@ export default function Dashboard() {
 )}
 {page === "Advertisements" && <Advertisements />}
 {page === "Email Marketing" && <EmailMarketing />}
-</main>
+<PaymentNotice />
+        </main>
     </div>
   );
 }
