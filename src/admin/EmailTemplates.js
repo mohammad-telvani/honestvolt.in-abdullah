@@ -1,4 +1,4 @@
-﻿const templates = [
+const templates = [
   {
     name: "Company Introduction",
     subject: "Introducing HONESTVOLT",

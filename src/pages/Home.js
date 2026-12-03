@@ -14,12 +14,13 @@ import CTASection from "../components/CTASection.js";
 import BrandMarquee from "../components/BrandMarquee.js";
 
 import companyData from "../data/company.js";
-import categories from "../data/categories.js";
+import useCategories from "../hooks/useCategories.js";
 import products from "../data/products.js";
 
 export function Home() {
+  const { categories } = useCategories();
   useEffect(() => {
-    document.title = `${companyData.name} | ${companyData.tagline} — Industrial Electrical & Automation`;
+    document.title = `${companyData.name} | ${companyData.tagline} â€” Industrial Electrical & Automation`;
     window.scrollTo(0, 0);
   }, []);
 
@@ -218,3 +219,4 @@ export function Home() {
 }
 
 export default Home;
+

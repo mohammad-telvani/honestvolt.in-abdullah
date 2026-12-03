@@ -1,4 +1,4 @@
-﻿import useProductSEO from "../hooks/useProductSEO.js";
+import useProductSEO from "../hooks/useProductSEO.js";
 // src/pages/ProductDetails.js
 // Dedicated Product Details Page using pure JavaScript (React.createElement)
 
@@ -9,7 +9,6 @@ import Breadcrumb from "../components/Breadcrumb.js";
 import ProductCard from "../components/ProductCard.js";
 import CTASection from "../components/CTASection.js";
 
-import companyData from "../data/company.js";
 import useProducts from "../hooks/useProducts.js";
 import { openWhatsApp, getProductEnquiryMessage } from "../utils/whatsapp.js";
 

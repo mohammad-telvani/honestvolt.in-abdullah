@@ -5,7 +5,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Mail, MapPin, MessageCircle, Clock } from "lucide-react";
 import companyData from "../data/company.js";
-import categories from "../data/categories.js";
+import useCategories from "../hooks/useCategories.js";
 import { openWhatsApp, getGeneralEnquiryMessage } from "../utils/whatsapp.js";
 
 // Clean SVG helpers for social platforms
@@ -42,6 +42,7 @@ function YoutubeIcon() {
 }
 
 export function Footer() {
+  const { categories } = useCategories();
   const currentYear = new Date().getFullYear();
 
   const handleWhatsAppClick = (e) => {
@@ -162,7 +163,7 @@ export function Footer() {
               to: "/products",
               className: "hv-footer-link small text-cyan fw-bold mt-2"
             },
-            "All 29+ Products →"
+            "All 29+ Products â†’"
           )
         ),
 
@@ -228,13 +229,13 @@ export function Footer() {
         React.createElement(
           "div",
           { className: "text-muted small" },
-          `© ${currentYear} ${companyData.name} — ${companyData.tagline}. All Rights Reserved.`
+          `Â© ${currentYear} ${companyData.name} â€” ${companyData.tagline}. All Rights Reserved.`
         ),
         React.createElement(
           "div",
           { className: "d-flex align-items-center gap-3 small text-muted" },
           React.createElement("span", null, "Industrial B2B Quotation Portal"),
-          React.createElement("span", null, "•"),
+          React.createElement("span", null, "â€¢"),
           React.createElement(Link, { to: "/certifications", className: "text-muted text-decoration-none" }, "Standards & Verification")
         )
       )
@@ -243,3 +244,4 @@ export function Footer() {
 }
 
 export default Footer;
+

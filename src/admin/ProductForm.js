@@ -1,12 +1,13 @@
 import React, { useState } from "react";
 import { supabase } from "../supabaseClient.js";
-import categories from "../data/categories.js";
+import useCategories from "../hooks/useCategories.js";
 
 export default function ProductForm({ product, onSaved, onCancel }) {
+  const { categories, loading: categoriesLoading } = useCategories(true);
   const [form, setForm] = useState({
     name: "",
     slug: "",
-    category: categories[0].slug,
+    category: "",
     brand: "",
     model: "",
     price: "",
@@ -143,10 +144,11 @@ export default function ProductForm({ product, onSaved, onCancel }) {
         <label className="hv-admin-field">
           Category
           <select
-            value={form.category}
+            required value={form.category}
             onChange={e => change("category", e.target.value)}
           >
-            {categories.map(c => (
+            <option value="">Select Category</option>
+    {categories.map(c => (
               <option key={c.slug} value={c.slug}>{c.name}</option>
             ))}
           </select>
@@ -253,12 +255,12 @@ export default function ProductForm({ product, onSaved, onCancel }) {
       </div>
 
       <div className="hv-admin-actions">
-        <button className="hv-admin-primary" disabled={busy}>
+        <button className="hv-admin-primary" disabled={busy || categoriesLoading}>
           {busy ? "Saving..." : "Save Product"}
         </button>
 
         <button type="button" className="hv-admin-secondary"
-          disabled={busy} onClick={onCancel}>
+          disabled={busy || categoriesLoading} onClick={onCancel}>
           Cancel
         </button>
       </div>

@@ -12,10 +12,11 @@ import ProductGrid from "../components/ProductGrid.js";
 import CTASection from "../components/CTASection.js";
 import useProducts from "../hooks/useProducts.js";
 import companyData from "../data/company.js";
-import categories from "../data/categories.js";
+import useCategories from "../hooks/useCategories.js";
 
 
 export function Products() {
+  const { categories } = useCategories();
   const { products, loading, error } = useProducts();
   const [searchParams, setSearchParams] = useSearchParams();
   const categoryParam = searchParams.get("category") || "all";
@@ -25,7 +26,7 @@ export function Products() {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   useEffect(() => {
-    document.title = `Products Catalogue | ${companyData.name} — Switchgear, Automation & Motors`;
+    document.title = `Products Catalogue | ${companyData.name} â€” Switchgear, Automation & Motors`;
     window.scrollTo(0, 0);
   }, []);
 
@@ -59,7 +60,7 @@ export function Products() {
       counts[c.slug] = products.filter((p) => p.category === c.slug).length;
     });
     return counts;
-  }, [products]);
+  }, [products, categories]);
 
   // Filtered products list
   const filteredProducts = useMemo(() => {
@@ -216,7 +217,7 @@ export function Products() {
                       className: "btn btn-link btn-sm p-0 text-muted ms-1 text-decoration-none",
                       style: { lineHeight: 1 }
                     },
-                    "×"
+                    "Ã—"
                   )
                 ),
                 searchQuery &&
@@ -231,7 +232,7 @@ export function Products() {
                       className: "btn btn-link btn-sm p-0 text-muted ms-1 text-decoration-none",
                       style: { lineHeight: 1 }
                     },
-                    "×"
+                    "Ã—"
                   )
                 )
               ),
@@ -267,3 +268,4 @@ export function Products() {
 }
 
 export default Products;
+

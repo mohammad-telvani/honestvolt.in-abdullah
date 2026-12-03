@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { supabase } from "../supabaseClient.js";
-import categories from "../data/categories.js";
+import useCategories from "../hooks/useCategories.js";
 
 export default function Products({
   products = [],
@@ -8,6 +8,7 @@ export default function Products({
   onAdd,
   onRefresh
 }) {
+  const { categories } = useCategories(true);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [status, setStatus] = useState("all");
@@ -220,3 +221,4 @@ export default function Products({
     </div>
   );
 }
+

@@ -5,10 +5,11 @@ import React, { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Mail, MapPin, Search, Menu, X, ChevronDown, MessageCircle, ShieldAlert, Cpu, Zap, Gauge } from "lucide-react";
 import companyData from "../data/company.js";
-import categories from "../data/categories.js";
+import useCategories from "../hooks/useCategories.js";
 import { openWhatsApp, getGeneralEnquiryMessage } from "../utils/whatsapp.js";
 
 export function Navbar() {
+  const { categories } = useCategories();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [productsDropdownOpen, setProductsDropdownOpen] = useState(false);
   const navigate = useNavigate();
@@ -281,7 +282,7 @@ export function Navbar() {
                 onClick: closeMobileMenu,
                 className: "text-muted small py-1 d-block text-decoration-none"
               },
-              `• ${cat.name}`
+              `â€¢ ${cat.name}`
             )
           )
         ),
@@ -335,3 +336,4 @@ export function Navbar() {
 }
 
 export default Navbar;
+

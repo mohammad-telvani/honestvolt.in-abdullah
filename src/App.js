@@ -1,4 +1,4 @@
-﻿import SEO from "./components/SEO.js";
+import SEO from "./components/SEO.js";
 import PublicAdvertisements from "./components/PublicAdvertisements.js";
 import AdminDashboard from "./admin/Dashboard.js";
 // src/App.js
