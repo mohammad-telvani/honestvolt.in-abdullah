@@ -3,11 +3,9 @@ import { supabase } from "../supabaseClient.js";
 import { CheckCircle, Clock, Timer } from "lucide-react";
 import "./PaymentNotice.css";
 
-const NOTICE_ID = "honestvolt-payment-dec-2026-v1";
-
 export default function PaymentNotice() {
   const [visible, setVisible] = useState(false);
-  const [seconds, setSeconds] = useState(15);
+  const [seconds, setSeconds] = useState(10);
   const [userId, setUserId] = useState(null);
 
   useEffect(() => {
@@ -18,15 +16,9 @@ export default function PaymentNotice() {
 
       if (!user || !active) return;
 
-      const { data, error } = await supabase
-        .from("payment_notice_views")
-        .select("notice_id")
-        .eq("user_id", user.id)
-        .eq("notice_id", NOTICE_ID)
-        .maybeSingle();
-
-      if (!error && !data && active) {
+if (active) {
         setUserId(user.id);
+        setSeconds(10);
         setVisible(true);
       }
     }
@@ -51,16 +43,8 @@ export default function PaymentNotice() {
 
     setVisible(false);
 
-    supabase.from("payment_notice_views")
-      .insert({
-        user_id: userId,
-        notice_id: NOTICE_ID
-      })
-      .then(({ error }) => {
-        if (error && error.code !== "23505") {
-          console.error("Payment notice:", error.message);
-        }
-      });
+    
+
   }, [seconds, visible, userId]);
 
   useEffect(() => {
@@ -74,7 +58,52 @@ export default function PaymentNotice() {
     };
   }, [visible]);
 
-  if (!visible) return null;
+    if (!visible) return null;
+
+  if (seconds > 6) {
+    return (
+      <div className="hv-payment-overlay">
+        <div className="hv-payment-confirmation"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Payment received">
+
+          <div className="hv-success-circle">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="46"
+                fill="white" />
+              <path
+                className="hv-success-tick"
+                d="M27 51 L43 67 L75 33"
+                fill="none"
+                stroke="#078743"
+                strokeWidth="9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          <h2>Payment Successful!</h2>
+
+          <h1>&#8377;1,800.00</h1>
+
+          <p>Received on 02 December 2026</p>
+
+          <div className="hv-success-divider" />
+
+          <h3>Thank you for your payment!</h3>
+
+          <small>HONESTVOLT | Payment Confirmation</small>
+
+          <div className="hv-success-countdown">
+            Payment summary in {seconds - 6} seconds
+          </div>
+
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="hv-payment-overlay">
@@ -131,7 +160,7 @@ export default function PaymentNotice() {
           <p>Automatically closing in {seconds} seconds</p>
 
           <div className="hv-payment-progress">
-            <div style={{ width: `${seconds / 15 * 100}%` }} />
+            <div style={{ width: `${seconds / 6 * 100}%` }} />
           </div>
         </footer>
 

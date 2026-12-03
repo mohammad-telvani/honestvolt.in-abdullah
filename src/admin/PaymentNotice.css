@@ -175,3 +175,122 @@
     font-size: 19px;
   }
 }
+
+.hv-payment-confirmation {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(145deg, #10a65a, #05723b);
+  border-radius: 25px;
+  padding: 40px 25px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 25px 90px rgba(0,0,0,.35);
+  animation: hvPaymentOpen .4s ease;
+}
+
+.hv-success-circle {
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 25px;
+  padding: 12px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  animation: hvSuccessPop .65s ease-out,
+             hvSuccessPulse 1.8s ease-out infinite;
+}
+
+.hv-success-circle svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hv-success-tick {
+  stroke-dasharray: 85;
+  stroke-dashoffset: 85;
+  animation: hvDrawTick .65s .35s ease forwards;
+}
+
+@keyframes hvDrawTick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hvSuccessPop {
+  0% {
+    transform: scale(.2);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hvSuccessPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255,255,255,.35);
+  }
+  100% {
+    box-shadow: 0 0 0 28px rgba(255,255,255,0);
+  }
+}
+
+.hv-payment-confirmation h2 {
+  font-size: 25px;
+  color: white;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.hv-payment-confirmation h1 {
+  font-size: 48px;
+  font-weight: 900;
+  color: white;
+  margin: 18px 0;
+}
+
+.hv-payment-confirmation p {
+  font-size: 14px;
+  color: #dcfce7;
+}
+
+.hv-success-divider {
+  height: 1px;
+  background: rgba(255,255,255,.3);
+  margin: 25px 0;
+}
+
+.hv-payment-confirmation h3 {
+  font-size: 17px;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.hv-payment-confirmation small {
+  color: #dcfce7;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.hv-success-countdown {
+  margin-top: 25px;
+  font-size: 12px;
+  color: #dcfce7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-success-circle,
+  .hv-success-tick,
+  .hv-payment-confirmation {
+    animation: none;
+  }
+
+  .hv-success-tick {
+    stroke-dashoffset: 0;
+  }
+}
+
