@@ -146,7 +146,7 @@ if (active) {
             <Clock size={22} />
             <strong>Pending Payment</strong>
           </div>
-          <h1>&#8377;5,700</h1>
+          <h1>&#8377;5,200 </h1>
           <p>Kindly clear the outstanding balance.</p>
         </div>
 
